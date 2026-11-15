@@ -19,7 +19,11 @@ const name_Image_To_Person = document.querySelector('.name_Image-To-Person')
  const SearchVoidvalue = document.querySelector('.SearchFrindes').value.trim();
    if (!SearchVoidvalue)return;
    let Result =""
+ 
+   
     response.data.forEach(element => {
+      const CreateSmallContainer_By_Online_And_Offline = document.createElement('div')
+      CreateSmallContainer_By_Online_And_Offline.classList.add('Offline_Online')
      console.log(element);
      
          Result +=`
@@ -218,17 +222,30 @@ async function GetJustFrined (){
 GetJustFrined()
 async function GetFrindesAllReq (){   ////// جلب الاصدقاء
   try{
+   
+    
+  const Div_online_ofline = document.createElement('div')
+ const textNpde          = document.createTextNode('Houcine_aksour')
+ Div_online_ofline.appendChild(textNpde)
+ Div_online_ofline.classList.add("Offline_Online")
+ /*  const u = document.createElement('div')
+  u.classList.add('Offline_Online')
+  Friends_list_chat.appendChild(u)  */
    const res = await  axios.get(`${BACKEND_LOCAL_URL}GetFrindesAll`,
   {headers :{ Authorization:  `Bearer ${TokenMessage}`},}
   )
   if (res.data.length > 0) {
      let Result =""
     res.data.forEach(element => {
+     
+      
     /*  console.log(element); */
      
          Result += `
          <div class="BoxFrindesChat" data-prsone=${element._id}>
+       
                         <div class="mage_Person_And_Name_person">
+                        
                         <div class="Image_Person"> 
                           <img src="${BACKEND_LOCAL_URL}uploads/${encodeURIComponent(element.avatar)}" alt="">
                         </div>
@@ -247,8 +264,23 @@ async function GetFrindesAllReq (){   ////// جلب الاصدقاء
   
      
  
+        
   }); 
-  document.querySelector('.Friends_list_chat').innerHTML = Result  
+
+  document.querySelector('.Friends_list_chat').innerHTML = Result 
+       
+        const Friends_list_chat = document.querySelector('.Friends_list_chat')
+        const OneTwo            = Friends_list_chat.querySelector('.BoxFrindesChat')
+        console.log(OneTwo);
+        let SeT_Online_Offline = ""
+        res.data.forEach((el  =>{
+           SeT_Online_Offline += `
+         <div class="BoxFrindesChat" >
+                   <div class='Offline_Online'></div>
+           </div>
+        `
+        }))
+         Friends_list_chat.innerHTML += SeT_Online_Offline
   }else{
 
    document.querySelector('.Friends_list_chat').innerHTML = `
@@ -277,17 +309,18 @@ const response = await axios.get(`${BACKEND_LOCAL_URL}GetFrindesContact/${id}` ,
 LisTOntheruser.innerHTML = ""
 const Creatediv = document.createElement('div')
 Creatediv.classList.add('NamePerson_Chat')
-
 Creatediv.innerHTML = `
 <div class="name_Image-To-Person">
+            
                            <img class="ImageContact" src="${BACKEND_LOCAL_URL}uploads/${response.data.avatar}" alt="">
                         </div>
                         <div class="NamePersonContact">
-                           <h2>${response.data.name}</h2>
+                           <h2>${response.data.nam}</h2>
                             <h3>متصل الان</h3>
                         </div>
 `
-LisTOntheruser.appendChild(Creatediv)
+
+LisTOntheruser.appendChild(Creatediv) 
 
 }catch(e){
 console.log(e);
@@ -302,4 +335,26 @@ console.log('Result');
 
 }
 GetStatus()
+console.log('regergrggr');
+
+async function GetStatus_Online_And_Offline() {
+ 
+  try {
+    const token = localStorage.getItem("token");
+    const ress = await axios.get("http://localhost:3000/Status", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    console.log(Friends_list_chat.appendChild(Div_online_ofline))
+    return ress.data.status
+    
+  } catch (error) {
+    console.log(error.response?.data);
+    console.log(error.response?.status);
+  }
+  
+}
+GetStatus_Online_And_Offline();
 

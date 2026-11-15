@@ -8,6 +8,8 @@ const Containerews = document.querySelector('.Parent');
 const Container     = document.querySelector('.container')
 const ResultSearch  = document.querySelector('.ResultSearch')
 const Logout        = document.getElementById('Logout')
+
+
    function ShowAltert(Msg){
    const Container = document.getElementById('Alert')
     if(!Container){
@@ -68,39 +70,106 @@ if(Inpitpassword) {passwordVissssibile.addEventListener('click' , () =>{
 
 })
 }
+/* ------------------------------------------Suggestions.js.Frindes------------------------------------ */
 
-const LoginVX_Aksour =  document.querySelector('.buttonlogin')
-if(LoginVX_Aksour) {
-   LoginVX_Aksour.addEventListener("click" , nameLogin)
+
+async function  Suggestionss(){
+const res = await GetUserSuggestionss()
+console.log(res);
+
 }
-async function nameLogin() {
-   const email = document.getElementById('username').value.trim()
+Suggestionss()
+
+/* ------------------------------------------Suggestions.js.Frindes------------------------------------ */
+
+
+
+/* async function nameLogin() {
+  try {
+     const email = document.getElementById('username').value.trim()
    const password = document.getElementById('passwordlOGIN').value.trim()
-   const respone = await  axios.post(`${BACKEND_LOCAL_URL}login`, {
-  email: email,
-  password: password,
-}) 
-
-
-
-
-
-    const res = respone.data.user;
-    const Token = respone.data.token;
+   const respone = await fetch(`http://localhost:3000/login`, {
+   method: 'post',
+   headers : {
+     "Content-Type": "application/json"
+   },
+   body : JSON.stringify({
+    email : email,
+    password : password
+   })
+})
+    const res = await respone.json()
+    const Token =  res.data.user;
     localStorage.setItem("imge", JSON.stringify(res.avatar));
     localStorage.setItem("username", JSON.stringify(res));
     localStorage.setItem("user", JSON.stringify(res.name));
     localStorage.setItem("token", Token);
     window.location="testDachbored.html"
     return res
+  } catch (errors) {
+    console.log(errors);
+    
+  }
 
+}
+ */
 
+async function nameLogin() {
+  try {
+    const email = document.getElementById('username').value.trim();
+    const password = document.getElementById('passwordlOGIN').value.trim();
+
+    const respone = await fetch(`http://localhost:3000/login`, {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const rese = await respone.json();
+    if (!respone.ok) {
+      throw new Error(rese.message || "Login failed");
+    }
+
+    const user = rese.user;
+    const Token = rese.token;
+
+    localStorage.setItem("imge", JSON.stringify(user.avatar));
+    localStorage.setItem("username", JSON.stringify(user));
+    localStorage.setItem("user", JSON.stringify(user.name));
+    localStorage.setItem("token", Token);
+
+    window.location = "testDachbored.html";
+
+   
+  return respone
+
+  } catch (errors) {
+    console.log(errors);
+  }
+  
 }
 
 
+/* _______________________________________________________________Star Offline / Online_____________________________________________________ */
 
- 
-Logout.addEventListener('click' , async  ()=> {
+
+
+const LoginVX_Aksour =  document.querySelector('.buttonlogin')
+if(LoginVX_Aksour) {
+   LoginVX_Aksour.addEventListener("click" , nameLogin)
+}
+
+/* _______________________________________________________________End Offline / Online_____________________________________________________ */
+
+
+if(Logout) {
+
+  Logout.addEventListener('click' , async  ()=> {
 
 const res = await axios.post(`${BACKEND_LOCAL_URL}Lougut` ,
   {},
@@ -123,6 +192,8 @@ const res = await axios.post(`${BACKEND_LOCAL_URL}Lougut` ,
   }
 
 })
+}
+
 
      /* ************************************************************************ Logout end************************************************************************************************************************************* */
 Img12.addEventListener('click'  , function(){
@@ -256,7 +327,7 @@ InputSearch.addEventListener('input' , ()=>{
     ResultSearch.classList.remove('SetTimeOut')
   }
  }catch(e){
-  console.log(e.data)
+
 
  }
         
@@ -289,7 +360,7 @@ GetPostsAll()
      ;containerAll.innerHTML = ""
     }   
     posts.forEach(element => { 
-      console.log(element)
+    
       const AvatarResponse   = element.userId.avatar 
       let   AvatarDefultOrNo = AvatarResponse === "default.png" || AvatarResponse === ""
       const AvatarORViody  = AvatarDefultOrNo ? `${BACKEND_LOCAL_URL}images/defulte.png` : `${BACKEND_LOCAL_URL}uploads/${element.userId?.avatar}`
@@ -386,7 +457,7 @@ GetPostsAll()
    containerAll.appendChild(container);  
     GetComments(element._id)
    
-   console.log(element);
+
    
    })  
 
@@ -734,6 +805,7 @@ loadReplies(id);
 }catch(error){
 
  console.log(error);
+
    
 }
 
@@ -840,6 +912,8 @@ async  function Profile() {
  
   const Window_The_Profile = document.querySelector('.Window_The_Profile')
    const Result        = await GetPostsOFone_User()
+  
+   
     let WindowToProfile      = ""
    /*  Window_The_Profile.innerHTML ="" */
   if (token) {
@@ -854,7 +928,7 @@ async  function Profile() {
       document.getElementById('MouhemdAksourImage').src = ChekingAvatar ? `${BACKEND_LOCAL_URL}images/defulte.png` :  `${BACKEND_LOCAL_URL}uploads/${response.avatar}`
       document.getElementById('UsernameMouhmedAksour').innerHTML = `${response.name}`
       document.getElementById('LengthPost').innerHTML = ` <span>${Result}</span>`
-       console.log(Result);
+     
       return res;
       }catch(e){
        console.log(e)
@@ -867,7 +941,7 @@ async  function Profile() {
 
 function ProfileClicked(userId) {
     window.location.href = `testProfile.html?id=${encodeURIComponent(userId)}`;
-    console.log(userId);
+
 }
 async function GetPostsOFone_User(){
 
@@ -1226,4 +1300,5 @@ async  function yt(){
   }
 }
 yt() 
+
 

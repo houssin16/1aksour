@@ -1,4 +1,5 @@
-
+const containerq =  document.querySelector('.suggestion')
+console.log(containerq);
 
 async function GetUserSuggestionss(){
  const resGetUserSuggestionss = await  axios.get(`${BACKEND_LOCAL_URL}GetUserSuggestions`, {
@@ -7,12 +8,13 @@ async function GetUserSuggestionss(){
     },
    
 }); 
-const container =  document.querySelector('.container')
+const container =  document.querySelector('.suggestion')
+
 const user_idNow = resGetUserSuggestionss.data.currentUserId
 
-console.log(resGetUserSuggestionss);
+/* console.log(resGetUserSuggestionss); */
 resGetUserSuggestionss.data.Users_Bettwen.forEach(element => {
-console.log(element);
+/* console.log(element); */
 const  ContainerDiv = document.createElement('div')
 let ButtonSendInv;
 if(element.requset.length) {
@@ -39,28 +41,24 @@ ButtonSendInv =`
 /* console.log(element.requset); */
 
    
-    ContainerDiv.classList.add('Aksour-Friends')
+    ContainerDiv.classList.add('SuggestionBox1')
    ContainerDiv.innerHTML = `
-   
-                  <div class="Avatar-user">
-                    <img src="${BACKEND_LOCAL_URL}uploads/${element.request2.avatar}" alt="">
-                  </div>
-                    <div class="AksourCurd">
-                      <div id="TiminAgo">
-                      <h1>${element.request2.name}</h1>
-                       <span class="CreateAt">منذ 5 دقائق</span>
-                      </div>
-                      <h6>@aksourHoucine</h6>
-                      <span>Devloberwebsite</span>
-                      <span>20صديق مشنرك</span>
-                    </div>
-                   <div class="AccebteAnvition">
-                    ${ButtonSendInv}
-                   </div>
-                  
+                 
+                            <img src="${BACKEND_LOCAL_URL}uploads/${element.request2.avatar}" alt="">
+                            <div class="UsernameSuggetion">
+                               <h2>${element.request2.name}</h2>
+                                <h3>5 أصدقاء</h3>
+                                <h3>مشتركين</h3>
+                            </div>
+                            ${ButtonSendInv}
+            
                 
    `
-  container.appendChild(ContainerDiv)
+  
+
+    container.appendChild(ContainerDiv) 
+      
+    
 });
 }
 GetUserSuggestionss()

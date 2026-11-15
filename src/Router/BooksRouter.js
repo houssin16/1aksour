@@ -4,7 +4,7 @@ const path = require("path");
 const multer = require("multer");
 
 // Controllers
-const { registerUser, loginUser, getProfile, GetUserprofile, logoutUser } = require("../Contllors/authController");
+const { Status_Online_Offline,registerUser, loginUser, getProfile, GetUserprofile, logoutUser  } = require("../Contllors/authController");
 const { verifyToken } = require("../Contllors/MIDDELWARE.JS");
 const { 
     createPost,
@@ -89,4 +89,5 @@ Router.get('/ResultuserFrindes' ,verifyToken , SearchFrindes)
 Router.post('/AccptedRequestFrineds' ,verifyToken,AccptedRequestFrineds)
 Router.get('/GetFrindesAll' ,verifyToken, GetJustFrinedAll)
 Router.get('/GetFrindesContact/:id' ,verifyToken , GetFrindesContacts )
+Router.get('/Status' ,verifyToken, Status_Online_Offline)
 module.exports = Router; // ✅ export واحد فقط

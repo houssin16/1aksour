@@ -103,6 +103,7 @@ const GetUserprofile = async (req, res) => {
     return res.status(500).json({ message: error.message });
   }
 };
+/* ____________________Logout___________________________________ */
  const logoutUser = async (req, res) => {
   try {
     const userid = req.user.id
@@ -119,7 +120,16 @@ const GetUserprofile = async (req, res) => {
     });
   }
 }; 
+const Status_Online_Offline = async  (req , res)=>  {
+ try{
+ const result = await User.findById(req.user.id).select('status')
+ res.json(result)
+ }catch(er) {
+ console.log(er);
+ 
+ }
+}
 
 
 
-module.exports = {registerUser, loginUser, getProfile, GetUserprofile, logoutUser };
+module.exports = { Status_Online_Offline,registerUser, loginUser, getProfile, GetUserprofile, logoutUser };
