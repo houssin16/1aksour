@@ -74,7 +74,11 @@ const deletePost = async (req, res) => {
   try {
     const { id } = req.params;
     const post = await Post.findById(id);
-
+    if (!post) {
+     return res.status(401).json({
+    message: 'المنشور غير موجود'
+  });
+}
     if (post.userId.toString() !== req.user.id) {
       return res.status(403).json({ message: "غير مصرح" });
     }

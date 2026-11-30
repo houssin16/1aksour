@@ -2495,28 +2495,28 @@ border-radius: 50%;
   width: 40%;
   margin:auto auto;
 }
-/* .Image_Person::before{
+.Image_Person::before{
 
   content: '';
   width: 13px;
   height: 13px;
   position: relative;
-  background-color: rgb(41, 209, 41);
+  background-color: rgb(128, 130, 128);
   border-radius: 50%;
   right: 70px;
   top: 25px;
   border: 3px solid white;
-} */
-.Offline_Online {
- width: 20px;
-    height: 20px;
-    position: absolute;
-    background-color: rgb(0, 0, 0);
-    display: flex;
-    /* flex-direction: column; */
-    z-index: 999;
-    bottom: 360px;
-   border-radius: 50%;
+}
+.Image_Person.Offline_Online::before {
+    width: 13px;
+  height: 13px;
+  position: relative;
+  background-color: rgb(8, 165, 40);
+  border-radius: 50%;
+  right: 70px;
+  top: 25px;
+  border: 3px solid white;
+   
 }
 .PlaceTheChatFrindes {
     width:80%;

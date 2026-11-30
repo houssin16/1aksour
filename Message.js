@@ -22,8 +22,7 @@ const name_Image_To_Person = document.querySelector('.name_Image-To-Person')
  
    
     response.data.forEach(element => {
-      const CreateSmallContainer_By_Online_And_Offline = document.createElement('div')
-      CreateSmallContainer_By_Online_And_Offline.classList.add('Offline_Online')
+  
      console.log(element);
      
          Result +=`
@@ -220,27 +219,15 @@ async function GetJustFrined (){
   
 }
 GetJustFrined()
+
 async function GetFrindesAllReq (){   ////// جلب الاصدقاء
   try{
-   
-    
-  const Div_online_ofline = document.createElement('div')
- const textNpde          = document.createTextNode('Houcine_aksour')
- Div_online_ofline.appendChild(textNpde)
- Div_online_ofline.classList.add("Offline_Online")
- /*  const u = document.createElement('div')
-  u.classList.add('Offline_Online')
-  Friends_list_chat.appendChild(u)  */
    const res = await  axios.get(`${BACKEND_LOCAL_URL}GetFrindesAll`,
   {headers :{ Authorization:  `Bearer ${TokenMessage}`},}
   )
   if (res.data.length > 0) {
      let Result =""
     res.data.forEach(element => {
-     
-      
-    /*  console.log(element); */
-     
          Result += `
          <div class="BoxFrindesChat" data-prsone=${element._id}>
        
@@ -260,27 +247,26 @@ async function GetFrindesAllReq (){   ////// جلب الاصدقاء
                        </div>
           </div>
         
-        `
-  
-     
- 
-        
-  }); 
+        ` }); 
 
-  document.querySelector('.Friends_list_chat').innerHTML = Result 
+    document.querySelector('.Friends_list_chat').innerHTML = Result 
+    let  Friends_list_chat =  document.querySelector('.Friends_list_chat')
        
-        const Friends_list_chat = document.querySelector('.Friends_list_chat')
-        const OneTwo            = Friends_list_chat.querySelector('.BoxFrindesChat')
-        console.log(OneTwo);
-        let SeT_Online_Offline = ""
-        res.data.forEach((el  =>{
-           SeT_Online_Offline += `
-         <div class="BoxFrindesChat" >
-                   <div class='Offline_Online'></div>
-           </div>
-        `
-        }))
-         Friends_list_chat.innerHTML += SeT_Online_Offline
+    
+    res.data.forEach((element => {
+    let mage_Person_And_Name_person = Friends_list_chat.querySelector(`[data-prsone="${element._id}"]`) 
+    let Frindes =  mage_Person_And_Name_person.querySelector('.Image_Person')
+    if (element.status === "online"){
+      Frindes.classList.add('Offline_Online')
+      
+     }else if(element.status === "offline"){
+      Frindes.classList.remove('Offline_Online')  
+    
+    
+    }
+      
+    }))
+       
   }else{
 
    document.querySelector('.Friends_list_chat').innerHTML = `
@@ -337,7 +323,7 @@ console.log('Result');
 GetStatus()
 console.log('regergrggr');
 
-async function GetStatus_Online_And_Offline() {
+/* async function GetStatus_Online_And_Offline() {
  
   try {
     const token = localStorage.getItem("token");
@@ -347,7 +333,7 @@ async function GetStatus_Online_And_Offline() {
       }
     });
 
-    console.log(Friends_list_chat.appendChild(Div_online_ofline))
+   
     return ress.data.status
     
   } catch (error) {
@@ -356,5 +342,5 @@ async function GetStatus_Online_And_Offline() {
   }
   
 }
-GetStatus_Online_And_Offline();
+GetStatus_Online_And_Offline(); */
 

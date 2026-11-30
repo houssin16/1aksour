@@ -360,6 +360,7 @@ GetPostsAll()
      ;containerAll.innerHTML = ""
     }   
     posts.forEach(element => { 
+    console.log(element);
     
       const AvatarResponse   = element.userId.avatar 
       let   AvatarDefultOrNo = AvatarResponse === "default.png" || AvatarResponse === ""
@@ -455,7 +456,7 @@ GetPostsAll()
 `; 
   
    containerAll.appendChild(container);  
-    GetComments(element._id)
+    GetComments(element._id , element.userId._id)
    
 
    
@@ -683,7 +684,7 @@ return `مند ${Math.floor(diff  / 86400)} يوم`
 /* ///////////////////////////////////////////////////////////////////////////////Time Comments/////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
 
 /* //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// */
-async  function GetComments(id) {
+async  function GetComments(id , userId) {
 try{
   
    const response = await  axios.get(`${BACKEND_LOCAL_URL}posts/${id}/comments`, {
@@ -701,17 +702,21 @@ try{
       console.warn("لا يوجد مكان لتعليقات البوست:", id);
       return;
     } 
-    PlaceInCommentsq.innerHTML = ""
+    PlaceInCommentsq.innerHTML = "//"
     if (comments.length === 0) {
       PlaceInCommentsq.innerHTML = `<h4 style="color:gray">لا يوجد تعليقات 😔</h4>`;
       return;
     }
    
-    comments.forEach((comment )=> {
+    comments.forEach((comment)=> {
+      console.log(userId);
+      
+       let Us            = r()
       const div = document.createElement('div');
-         
+
+   
         /* div.classList.add('comment'); */
-        let Us            = r()
+       
         let  DeleteUpdate = ""
         if (comment.userId._id === Us._id){
         DeleteUpdate = `
@@ -720,14 +725,25 @@ try{
             <li onclick ="DeleteComments('${comment._id}')">حدف<i class="fa-regular fa-trash-can"></i></li>
             <li><i class="fa-regular fa-flag"></i>ابلاغ</li>
            <ul>
+        
+        `
+    }else if(Us._id === userId){
+     
+       DeleteUpdate = `
+         <ul>
+    
+            <li onclick ="DeleteComments('${comment._id}')">حدف<i class="fa-regular fa-trash-can"></i></li>
+            <li><i class="fa-regular fa-flag"></i>ابلاغ</li>
+           <ul>
+        
         `
     }else{
       DeleteUpdate = `
-      <ul>
-            <li><i class="fa-regular fa-flag"></i>ابلاغ</li>
-      <ul>
-      `
-     }
+       <ul>
+          <li><i class="fa-regular fa-flag"></i>ابلاغ</li>
+       <ul>
+        `
+    }
    
       div.innerHTML = `
   <div class="titleimagenameANDUsernameAndComments">
@@ -1075,7 +1091,7 @@ const Canel1 = document.getElementById('Canel1')
    ContainerComnfirm.classList.remove("ShowConfirm")
   })
   ButtonDelete.addEventListener('click'  , ()=>{
-  axios.delete(`${BACKEND_LOCAL_URL}posts/${id}`, {
+  axios.delete(`${BACKEND_LOCAL_URL}posts/${id}`,{
      
      headers: {  Authorization: `Bearer ${token}`} ,
 
@@ -1290,6 +1306,7 @@ const GetProfilex =  async () =>{
   })
   return res
 }
+
 
 async  function yt(){
  const  data = await GetProfilex()
